@@ -1,0 +1,960 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include "components/dark_mode.html" %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Homes Kenya - Build Your Dream Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        
+        .phone-number {
+            background: #25d366;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Billboard / Hero Section */
+        .billboard {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .billboard-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .billboard h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .billboard p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .billboard .btn {
+            animation: fadeInUp 1s ease 0.4s both;
+            font-size: 1.2rem;
+            padding: 18px 45px;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 40px 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .search-form select, .search-form input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .search-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+        }
+        
+        /* Property Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .property-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            color: #2563eb;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .property-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .property-location {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .property-specs {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+        
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+        
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        /* Packages */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .package-popular {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2563eb;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .package-name {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .package-price {
+            font-size: 2.5rem;
+            color: #2563eb;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .package-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .package-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .package-features li:before {
+            content: "✓";
+            color: #2563eb;
+            font-weight: bold;
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+        }
+        
+        .testimonial-location {
+            color: #666;
+        }
+        
+        .rating {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+        
+        /* Map Section */
+        .map-section {
+            background: #f9f9f9;
+        }
+        
+        .map-container {
+            height: 400px;
+            margin-top: 30px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #25d366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer a {
+            color: #999;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .billboard h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .search-section {
+                margin-top: 20px;
+            }
+        }
+        .login-btn {
+        background: transparent;
+        color: #2563eb;
+        padding: 8px 16px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        border: 2px solid #2563eb;
+    }
+    
+    .login-btn:hover {
+        background: #2563eb;
+        color: white;
+    }
+    
+    .signup-btn {
+        background: #2563eb;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .signup-btn:hover {
+        background: #1d4ed8;
+    }
+    
+        .save-btn {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .save-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .save-btn.saved {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        
+        .property-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .property-actions .btn {
+            flex: 1;
+        }
+    
+        /* Dark mode variables */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --header-bg: #ffffff;
+            --shadow-color: rgba(0,0,0,0.1);
+            --border-color: #e5e7eb;
+            --hover-color: #f3f4f6;
+        }
+        
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #f3f4f6;
+            --card-bg: #2d2d2d;
+            --header-bg: #2d2d2d;
+            --shadow-color: rgba(0,0,0,0.3);
+            --border-color: #404040;
+            --hover-color: #374151;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .header, .property-card, .package-card, .testimonial-card, .feature-item {
+            background-color: var(--card-bg);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .header {
+            background-color: var(--header-bg);
+        }
+        
+        .property-card, .package-card, .testimonial-card, .feature-item {
+            background-color: var(--card-bg);
+        }
+        
+        .nav-links a, .footer a, .property-location, .property-specs span {
+            color: var(--text-color);
+        }
+        
+        .dark-mode-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .dark-mode-toggle:hover {
+            background-color: var(--hover-color);
+        }
+        
+        .dark-mode-toggle .sun {
+            display: none;
+        }
+        
+        .dark-mode-toggle .moon {
+            display: block;
+        }
+        
+        [data-theme="dark"] .dark-mode-toggle .sun {
+            display: block;
+        }
+        
+        [data-theme="dark"] .dark-mode-toggle .moon {
+            display: none;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="logo">Dream Homes Kenya</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#properties">Properties</a>
+                <a href="#packages">Packages</a>
+                <a href="#contact">Contact</a>
+                <a href="/login" class="login-btn">Sign In</a><a href="/signup" class="signup-btn">Join</a><a href="tel:+254740251344" class="phone-number">📞 +254 740 251 344</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Billboard Section -->
+    <section class="billboard">
+        <div class="billboard-content">
+            <h1>Build Your Dream Home in Kenya</h1>
+            <p>Affordable, modern designs with trusted construction. Your dream home is closer than you think.</p>
+            <a href="#properties" class="btn">View Available Homes</a>
+        </div>
+    </section>
+
+    <!-- Smart Search Section -->
+    <div class="container" style="padding-top: 20px;">
+        <div class="search-section">
+            <form class="search-form" action="/search" method="post">
+                <select name="location">
+                    <option value="">Any Location</option>
+                    <option>Karen</option>
+                    <option>Kilimani</option>
+                    <option>Runda</option>
+                    <option>Westlands</option>
+                    <option>Langata</option>
+                </select>
+                <select name="min_price">
+                    <option value="">Min Price</option>
+                    <option>KES 5M</option>
+                    <option>KES 8M</option>
+                    <option>KES 12M</option>
+                    <option>KES 20M</option>
+                </select>
+                <select name="max_price">
+                    <option value="">Max Price</option>
+                    <option>KES 8M</option>
+                    <option>KES 12M</option>
+                    <option>KES 20M</option>
+                    <option>KES 30M+</option>
+                </select>
+                <select name="bedrooms">
+                    <option value="">Any Bedrooms</option>
+                    <option>2 Bedrooms</option>
+                    <option>3 Bedrooms</option>
+                    <option>4 Bedrooms</option>
+                    <option>5+ Bedrooms</option>
+                </select>
+                <button type="submit" class="search-btn">🔍 Search Properties</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Featured Properties Section -->
+    <section class="container" id="properties">
+        <h2 class="section-title">Featured Properties</h2>
+        <p class="section-subtitle">Discover our hand-picked selection of premium homes in Nairobi</p>
+        
+        <div class="property-grid">
+            {% for home in featured_homes %}
+            <div class="property-card">
+                <div class="property-image" style="background-image: url('{{ home.image }}')"></div>
+                <div class="property-details">
+                    <div class="property-price">{{ home.price }}</div>
+                    <h3 class="property-title">{{ home.title }}</h3>
+                    <div class="property-location">📍 {{ home.location }}</div>
+                    <div class="property-specs">
+                        <span>🛏 {{ home.bedrooms }} beds</span>
+                        <span>🚿 {{ home.bathrooms }} baths</span>
+                        <span>📐 {{ home.size }}</span>
+                    </div>
+                    <a href="https://wa.me/254740251344?text=Hello%21%20I'm%20interested%20in%20{{ home.title|urlencode }}%20in%20{{ home.location|urlencode }}%20priced%20at%20{{ home.price|urlencode }}" class="btn" target="_blank">📱 Inquire Now</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="container" style="background: #f9f9f9; border-radius: 20px;">
+        <h2 class="section-title">Why Choose Dream Homes?</h2>
+        <p class="section-subtitle">10+ years of excellence in Kenyan real estate</p>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">10+</div>
+                <div>Years Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div>Homes Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div>Happy Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div>Client Support</div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>Transparent Pricing</h3>
+                <p>No hidden costs, clear breakdown of all expenses</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🏗️</div>
+                <h3>Quality Materials</h3>
+                <p>Only the best construction materials guaranteed</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">⏰</div>
+                <h3>On-Time Delivery</h3>
+                <p>We respect your time and deadlines</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💳</div>
+                <h3>Flexible Payment</h3>
+                <p>Customized payment plans to suit your budget</p>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-grid" style="margin-top: 40px;">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="rating">
+                    {% for _ in range(testimonial.rating) %}⭐{% endfor %}
+                </div>
+                <p class="testimonial-text">"{{ testimonial.text }}"</p>
+                <div class="testimonial-author">{{ testimonial.name }}</div>
+                <div class="testimonial-location">{{ testimonial.location }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Construction Packages Section -->
+    <section class="container" id="packages">
+        <h2 class="section-title">Construction Packages</h2>
+        <p class="section-subtitle">Choose the perfect package for your dream home</p>
+
+        <div class="packages-grid">
+            {% for package in packages %}
+            <div class="package-card">
+                {% if package.popular %}
+                <div class="package-popular">Most Popular</div>
+                {% endif %}
+                <h3 class="package-name">{{ package.name }}</h3>
+                <div class="package-price">{{ package.price }}</div>
+                <ul class="package-features">
+                    {% for feature in package.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="https://wa.me/254740251344?text=Hello%21%20I'm%20interested%20in%20the%20{{ package.name }}%20construction%20package" class="btn" target="_blank" style="width: 100%; text-align: center;">Get Quote</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="map-section container" id="contact">
+        <h2 class="section-title">Visit Our Office</h2>
+        <p class="section-subtitle">Come talk to us about your dream home</p>
+
+        <div class="contact-info-grid">
+            <div style="text-align: center;">
+                <h3>📍 Nairobi Office</h3>
+                <p>Karen Shopping Centre,</p>
+                <p>Ground Floor, Suite 7,</p>
+                <p>Nairobi, Kenya</p>
+            </div>
+            <div style="text-align: center;">
+                <h3>📞 Contact</h3>
+                <p>Phone: <a href="tel:+254740251344">+254 740 251 344</a></p>
+                <p>WhatsApp: <a href="https://wa.me/254740251344">Click to Chat</a></p>
+                <p>Email: info@dreamhomes.co.ke</p>
+            </div>
+            <div style="text-align: center;">
+                <h3>🕒 Working Hours</h3>
+                <p>Mon-Fri: 8:00 AM - 6:00 PM</p>
+                <p>Saturday: 9:00 AM - 4:00 PM</p>
+                <p>Sunday: By Appointment</p>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.846296276531!2d36.798214!3d-1.292066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11d4c9b5b5b5%3A0x6b9b9b9b9b9b9b!2sKaren%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>Dream Homes Kenya</h3>
+                <p>Building dreams since 2015</p>
+                <p>Registered Company: PR123456/2025</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="/">Home</a></p>
+                <p><a href="#properties">Properties</a></p>
+                <p><a href="#packages">Packages</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <p>House Construction</p>
+                <p>Property Sales</p>
+                <p>Land Buying Assistance</p>
+                <p>Project Management</p>
+            </div>
+            <div>
+                <h4>Service Areas</h4>
+                <p>Karen, Nairobi</p>
+                <p>Kilimani, Nairobi</p>
+                <p>Runda, Nairobi</p>
+                <p>Westlands, Nairobi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/254740251344?text=Hello%21%20I%27m%20interested%20in%20building%20my%20dream%20home" 
+       class="whatsapp-float" 
+       target="_blank">
+        📱
+    </a>
+
+    <!-- Save Property JavaScript -->
+    <script>
+        async function toggleSave(propertyId, button) {
+            try {
+                const response = await fetch(`/save-property/${propertyId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (data.action === 'saved') {
+                        button.classList.add('saved');
+                        button.innerHTML = '❤️ Saved';
+                    } else {
+                        button.classList.remove('saved');
+                        button.innerHTML = '🤍 Save';
+                    }
+                } else if (data.error === 'Not logged in') {
+                    window.location.href = '/login?error=Please%20login%20to%20save%20properties';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        // Check which properties are saved when page loads
+        async function checkSavedProperties() {
+            try {
+                const response = await fetch('/api/saved-properties');
+                const data = await response.json();
+                
+                document.querySelectorAll('.save-btn').forEach(btn => {
+                    const propertyId = btn.getAttribute('data-property-id');
+                    if (data.saved && data.saved.includes(parseInt(propertyId))) {
+                        btn.classList.add('saved');
+                        btn.innerHTML = '❤️ Saved';
+                    }
+                });
+            } catch (error) {
+                console.error('Error checking saved properties:', error);
+            }
+        }
+        
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', checkSavedProperties);
+    </script>
+
+    <!-- Dark Mode Script -->
+    <script>
+        function toggleDarkMode() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+        
+        // Load saved theme on page load
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                // Use system preference if no saved theme
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+<script>
+    // Update toggle button text on load
+    document.addEventListener('DOMContentLoaded', function() {
+        const theme = document.documentElement.getAttribute('data-theme');
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeText = document.getElementById('themeText');
+        if (toggleBtn && themeText) {
+            themeText.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        }
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+

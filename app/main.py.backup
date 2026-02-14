@@ -1,0 +1,289 @@
+﻿from fastapi import FastAPI, Request, Form, Depends
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
+import os
+
+app = FastAPI(title="Dream Homes Kenya")
+
+# Get the absolute path
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Setup templates and static files
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+
+# Enhanced sample data
+featured_homes = [
+    {
+        "id": 1,
+        "title": "Modern 4-Bedroom Villa",
+        "price": "KES 12.5M",
+        "location": "Karen, Nairobi",
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "size": "250 sqm",
+        "type": "Villa",
+        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",
+        "description": "Beautiful modern villa with garden view"
+    },
+    {
+        "id": 2,
+        "title": "Contemporary 3-Bedroom",
+        "price": "KES 8.2M",
+        "location": "Kilimani, Nairobi",
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "size": "180 sqm",
+        "type": "Apartment",
+        "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600",
+        "description": "Stylish apartment in secure compound"
+    },
+    {
+        "id": 3,
+        "title": "Luxury 5-Bedroom Mansion",
+        "price": "KES 25.0M",
+        "location": "Runda, Nairobi",
+        "bedrooms": 5,
+        "bathrooms": 4,
+        "size": "400 sqm",
+        "type": "Mansion",
+        "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600",
+        "description": "Executive home with swimming pool"
+    }
+]
+
+# Construction packages
+construction_packages = [
+    {
+        "name": "Basic",
+        "price": "KES 3.5M",
+        "features": [
+            "3 Bedrooms",
+            "2 Bathrooms",
+            "Standard finishes",
+            "150 sqm",
+            "6 months build time"
+        ]
+    },
+    {
+        "name": "Standard",
+        "price": "KES 5.2M",
+        "features": [
+            "4 Bedrooms",
+            "3 Bathrooms",
+            "Modern finishes",
+            "200 sqm",
+            "Ceramic tiles",
+            "8 months build time"
+        ],
+        "popular": True
+    },
+    {
+        "name": "Premium",
+        "price": "KES 8.5M",
+        "features": [
+            "5 Bedrooms",
+            "4 Bathrooms",
+            "Luxury finishes",
+            "300 sqm",
+            "Smart home features",
+            "Landscaped garden",
+            "12 months build time"
+        ]
+    }
+]
+
+# Testimonials
+testimonials = [
+    {
+        "name": "John Mwangi",
+        "location": "Karen",
+        "text": "Dream Homes built our family home exactly as promised. Quality workmanship and on time!",
+        "rating": 5
+    },
+    {
+        "name": "Sarah Wanjiku",
+        "location": "Kilimani",
+        "text": "The team was professional throughout. Transparent pricing and excellent communication.",
+        "rating": 5
+    }
+]
+
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    return templates.TemplateResponse(
+        "index.html", 
+        {
+            "request": request,
+            "featured_homes": featured_homes,
+            "packages": construction_packages,
+            "testimonials": testimonials
+        }
+    )
+
+@app.get("/properties", response_class=HTMLResponse)
+async def properties(request: Request):
+    return templates.TemplateResponse(
+        "properties.html",
+        {
+            "request": request,
+            "homes": featured_homes
+        }
+    )
+
+@app.post("/search", response_class=HTMLResponse)
+async def search(
+    request: Request,
+    location: str = Form(""),
+    min_price: str = Form(""),
+    max_price: str = Form(""),
+    bedrooms: str = Form("")
+):
+    # Filter logic would go here
+    filtered_homes = featured_homes  # Placeholder
+    return templates.TemplateResponse(
+        "properties.html",
+        {
+            "request": request,
+            "homes": filtered_homes,
+            "search_params": {
+                "location": location,
+                "min_price": min_price,
+                "max_price": max_price,
+                "bedrooms": bedrooms
+            }
+        }
+    )
+from fastapi import Form, HTTPException, status
+from fastapi.responses import RedirectResponse
+from app.auth import get_password_hash, verify_password, create_access_token
+from app.database import User
+from datetime import timedelta
+
+# Login page
+@app.get("/login", response_class=HTMLResponse)
+async def login_page(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+# Signup page
+@app.get("/signup", response_class=HTMLResponse)
+async def signup_page(request: Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+# Handle login form submission
+@app.post("/login")
+async def login(
+    request: Request,
+    username: str = Form(...),
+    password: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    # Find user
+    user = db.query(User).filter(
+        (User.username == username) | (User.email == username)
+    ).first()
+    
+    if not user or not verify_password(password, user.hashed_password):
+        return RedirectResponse(url="/login?error=Invalid%20username%20or%20password", status_code=303)
+    
+    # Create access token
+    access_token = create_access_token(
+        data={"sub": user.username},
+        expires_delta=timedelta(minutes=30)
+    )
+    
+    # Redirect to dashboard (you'll need to create this)
+    response = RedirectResponse(url="/dashboard", status_code=303)
+    response.set_cookie(key="access_token", value=access_token, httponly=True)
+    return response
+
+# Handle signup form submission
+@app.post("/signup")
+async def signup(
+    request: Request,
+    full_name: str = Form(...),
+    email: str = Form(...),
+    username: str = Form(...),
+    password: str = Form(...),
+    confirm_password: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    # Check if passwords match
+    if password != confirm_password:
+        return RedirectResponse(url="/login?error=Passwords%20do%20not%20match", status_code=303)
+    
+    # Check if user exists
+    existing_user = db.query(User).filter(
+        (User.username == username) | (User.email == email)
+    ).first()
+    
+    if existing_user:
+        return RedirectResponse(url="/login?error=Username%20or%20email%20already%20exists", status_code=303)
+    
+    # Create new user
+    hashed_password = get_password_hash(password)
+    new_user = User(
+        username=username,
+        email=email,
+        full_name=full_name,
+        hashed_password=hashed_password,
+        is_active=True,
+        is_admin=False
+    )
+    
+    db.add(new_user)
+    db.commit()
+    
+    return RedirectResponse(url="/login?success=Account%20created%20successfully", status_code=303)
+
+# Dashboard (protected route)
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard(request: Request, db: Session = Depends(get_db)):
+    # Get token from cookie
+    token = request.cookies.get("access_token")
+    if not token:
+        return RedirectResponse(url="/login")
+    
+    try:
+        # Verify token
+        from jose import JWTError, jwt
+        from app.auth import SECRET_KEY, ALGORITHM
+        
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username = payload.get("sub")
+        if not username:
+            return RedirectResponse(url="/login")
+        
+        # Get user from database
+        user = db.query(User).filter(User.username == username).first()
+        if not user:
+            return RedirectResponse(url="/login")
+        
+        # Get saved properties (you'll need to implement this)
+        saved_properties = []
+        saved_count = 0
+        inquiries_count = 0
+        views_count = 0
+        
+        return templates.TemplateResponse(
+            "dashboard.html",
+            {
+                "request": request,
+                "username": user.full_name or user.username,
+                "saved_properties": saved_properties,
+                "saved_count": saved_count,
+                "inquiries_count": inquiries_count,
+                "views_count": views_count
+            }
+        )
+    except JWTError:
+        return RedirectResponse(url="/login")
+
+# Logout
+@app.get("/logout")
+async def logout():
+    response = RedirectResponse(url="/")
+    response.delete_cookie("access_token")
+    return response
+

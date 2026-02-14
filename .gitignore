@@ -1,0 +1,51 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+pythonenv.*
+
+# Database - DON'T UPLOAD
+*.db
+*.sqlite3
+*.sqlite
+*.db-journal
+
+# Environment variables - DON'T UPLOAD
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Uploads - keep folder structure but not the images
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test files (optional - keep if you want)
+test_*.py
+*_test.py

@@ -1,0 +1,144 @@
+﻿<!-- Dark Mode Toggle Component -->
+<style>
+    :root {
+        --bg-primary: #ffffff;
+        --bg-secondary: #f3f4f6;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --card-bg: #ffffff;
+        --header-bg: #ffffff;
+        --border-color: #e5e7eb;
+        --shadow-color: rgba(0,0,0,0.1);
+        --input-bg: #ffffff;
+        --hover-bg: #f3f4f6;
+        --link-color: #2563eb;
+        --success-bg: #d1fae5;
+        --success-text: #065f46;
+        --error-bg: #fee2e2;
+        --error-text: #991b1b;
+    }
+    
+    [data-theme="dark"] {
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --text-primary: #f3f4f6;
+        --text-secondary: #9ca3af;
+        --card-bg: #2d2d2d;
+        --header-bg: #2d2d2d;
+        --border-color: #404040;
+        --shadow-color: rgba(0,0,0,0.3);
+        --input-bg: #374151;
+        --hover-bg: #374151;
+        --link-color: #60a5fa;
+        --success-bg: #064e3b;
+        --success-text: #d1fae5;
+        --error-bg: #7f1d1d;
+        --error-text: #fecaca;
+    }
+    
+    body {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        transition: background-color 0.3s, color 0.3s;
+    }
+    
+    .header, .card, .property-card, .package-card, .testimonial-card, 
+    .feature-item, .stat-card, .users-table, .modal-content, .form-container,
+    .auth-container, .sidebar {
+        background-color: var(--card-bg);
+        box-shadow: 0 5px 15px var(--shadow-color);
+        transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    
+    .header, .sidebar {
+        background-color: var(--header-bg);
+    }
+    
+    input, select, textarea {
+        background-color: var(--input-bg);
+        color: var(--text-primary);
+        border-color: var(--border-color);
+    }
+    
+    a {
+        color: var(--link-color);
+    }
+    
+    .nav-links a, .footer a, .property-location, .property-specs span {
+        color: var(--text-secondary);
+    }
+    
+    /* Dark Mode Toggle Button - Universal Styling */
+    .theme-toggle {
+        background: var(--card-bg);
+        border: 2px solid var(--border-color);
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        padding: 8px 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        color: var(--text-primary);
+        box-shadow: 0 2px 8px var(--shadow-color);
+    }
+    
+    .theme-toggle:hover {
+        border-color: var(--link-color);
+        transform: scale(1.05);
+    }
+    
+    .theme-toggle .sun {
+        display: none;
+    }
+    
+    .theme-toggle .moon {
+        display: inline;
+    }
+    
+    [data-theme="dark"] .theme-toggle .sun {
+        display: inline;
+    }
+    
+    [data-theme="dark"] .theme-toggle .moon {
+        display: none;
+    }
+    
+    /* Fixed position toggle for login page */
+    .theme-toggle-fixed {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+</style>
+
+<script>
+    // Dark mode functions
+    function toggleDarkMode() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        // Update all toggle buttons on the page
+        document.querySelectorAll('.theme-toggle').forEach(btn => {
+            const themeText = btn.querySelector('.theme-text');
+            if (themeText) {
+                themeText.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
+            }
+        });
+    }
+    
+    // Load saved theme on page load
+    (function() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+</script>
